@@ -21,8 +21,9 @@ class Solution {
             }
         }
         nums[idx] = nums[l];
-        l++;
         idx++;
+        l++;
+
         return unique+1;
     }
 }
