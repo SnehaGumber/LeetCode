@@ -1,25 +1,24 @@
 class Solution {
-    public void dfs(int u, int n, int[][] arr, boolean[] visited){
-        visited[u] = true;
-        for(int v=0; v<n; v++){
-            if(arr[u][v] == 1){
-                if(!visited[v]){
-                    visited[v] = true;
-                    dfs(v, n, arr, visited);
-                }
+    public void dfs(int i,  boolean[] visited, ArrayList<Integer> nodes, int[][] adj){
+        visited[i] = true;
+        for(int j=0; j<adj.length; j++){
+            if(adj[i][j] == 1 && !visited[j]){
+                dfs(j, visited, nodes, adj);
             }
         }
     }
     public int findCircleNum(int[][] isConnected) {
-        int n = isConnected.length;
-        int provinces = 0;
-        boolean[] visited = new boolean[n];
-        for(int i=0; i<n; i++){
+        int count = 0;
+        int m = isConnected.length;
+        int n = isConnected[0].length;
+        ArrayList<Integer> nodes = new ArrayList<>();
+        boolean[] visited = new boolean[m];
+        for(int i=0; i<m; i++){
             if(!visited[i]){
-                provinces++;
-                dfs(i, n, isConnected, visited);
+                count++;
+                dfs(i, visited, nodes, isConnected);
             }
         }
-        return provinces;
+        return count;
     }
 }
