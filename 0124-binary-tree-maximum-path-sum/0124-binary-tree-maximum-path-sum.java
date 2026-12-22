@@ -15,18 +15,16 @@
  */
 class Solution {
     int maxSum = Integer.MIN_VALUE;
-    public int maxPathSum(TreeNode root) {
-        findSum(root);
-        return maxSum;
-    }
-    public int findSum(TreeNode root){
+    public int solve(TreeNode root){
         if(root == null) return 0;
-
-        int leftGain = Math.max(0,findSum(root.left));
-        int rightGain = Math.max(0, findSum(root.right));
-
-        maxSum = Math.max(maxSum, root.val+leftGain+rightGain);
-
-        return root.val+Math.max(leftGain, rightGain);
+        int leftGain = Math.max(0, solve(root.left));
+        int rightGain = Math.max(0, solve(root.right));
+        maxSum = Math.max(maxSum , root.val+leftGain+rightGain);
+        return root.val + Math.max(leftGain, rightGain);
+    }
+    public int maxPathSum(TreeNode root) {
+        if(root == null) return 0;
+        solve(root);
+        return maxSum;
     }
 }
